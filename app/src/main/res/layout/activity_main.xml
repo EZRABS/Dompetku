@@ -63,6 +63,13 @@
         android:text="Catat Pengeluaran (Expense)"
         android:backgroundTint="#C62828" />
 
+    <Button
+        android:id="@+id/btnMenuSemuaTransaksi"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Daftar Semua Transaksi"
+        android:layout_marginTop="8dp" />
+
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

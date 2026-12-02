@@ -28,6 +28,10 @@ class MainActivity : AppCompatActivity() {
         tvDashExpense = findViewById(R.id.tvDashExpense)
         tvDashJumlahTrx = findViewById(R.id.tvDashJumlahTrx)
 
+        findViewById<Button>(R.id.btnMenuSemuaTransaksi).setOnClickListener {
+            startActivity(Intent(this, SemuaTransaksiActivity::class.java))
+        }
+
         findViewById<Button>(R.id.btnMenuKategori).setOnClickListener {
             startActivity(Intent(this, KategoriActivity::class.java))
         }

@@ -63,4 +63,68 @@
         android:text="Catat Pengeluaran (Expense)"
         android:backgroundTint="#C62828" />
 
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginBottom="8dp">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:padding="12dp"
+            android:background="#F1F8E9"
+            android:layout_marginEnd="4dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Total Pemasukan"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/tvDashIncome"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Rp 0"
+                android:textStyle="bold"
+                android:textColor="#2E7D32" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:padding="12dp"
+            android:background="#FFEBEE"
+            android:layout_marginStart="4dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Total Pengeluaran"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/tvDashExpense"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Rp 0"
+                android:textStyle="bold"
+                android:textColor="#C62828" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tvDashJumlahTrx"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Total Transaksi Tercatat: 0"
+        android:textSize="13sp"
+        android:padding="10dp"
+        android:background="#EEEEEE"
+        android:layout_marginBottom="16dp" />
 </LinearLayout>

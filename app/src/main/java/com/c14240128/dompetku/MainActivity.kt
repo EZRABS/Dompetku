@@ -13,12 +13,20 @@ class MainActivity : AppCompatActivity() {
     private lateinit var prefHelper: PrefHelper
     private lateinit var tvSaldoUtama: TextView
 
+    private lateinit var tvDashIncome: TextView
+    private lateinit var tvDashExpense: TextView
+    private lateinit var tvDashJumlahTrx: TextView
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
         prefHelper = PrefHelper(this)
         tvSaldoUtama = findViewById(R.id.tvSaldoUtama)
+
+        tvDashIncome = findViewById(R.id.tvDashIncome)
+        tvDashExpense = findViewById(R.id.tvDashExpense)
+        tvDashJumlahTrx = findViewById(R.id.tvDashJumlahTrx)
 
         findViewById<Button>(R.id.btnMenuKategori).setOnClickListener {
             startActivity(Intent(this, KategoriActivity::class.java))
@@ -39,10 +47,10 @@ class MainActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
-        hitungSaldo()
+        updateDashboard()
     }
 
-    private fun hitungSaldo() {
+    private fun updateDashboard() {
         val list = prefHelper.getTransaksiList()
         val totalIncome = list.filter { it.tipe == "INCOME" }.sumOf { it.nominal }
         val totalExpense = list.filter { it.tipe == "EXPENSE" }.sumOf { it.nominal }
@@ -50,5 +58,8 @@ class MainActivity : AppCompatActivity() {
 
         val formatRp = NumberFormat.getCurrencyInstance(Locale("in", "ID"))
         tvSaldoUtama.text = formatRp.format(saldo)
+        tvDashIncome.text = formatRp.format(totalIncome)
+        tvDashExpense.text = formatRp.format(totalExpense)
+        tvDashJumlahTrx.text = "Total Transaksi Tercatat: ${list.size}"
     }
 }
